@@ -3,139 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 PowerShell + PostgreSQL AD - Tutorial Corporativo</title>
+    <title>🚀 PowerShell + PostgreSQL AD - Tutorial Completo</title>
     <style>
         * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); overflow: hidden; }
-        header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 30px; text-align: center; }
-        h1 { font-size: 2.5em; margin-bottom: 10px; }
-        .subtitle { font-size: 1.2em; opacity: 0.9; }
-        .step { padding: 30px; border-bottom: 1px solid #eee; }
+        body { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); 
+            color: #f1f5f9; 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); 
+            overflow: hidden; 
+            color: #1e293b;
+        }
+        header { 
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #1d4ed8 100%); 
+            color: white; 
+            padding: 40px; 
+            text-align: center; 
+        }
+        h1 { font-size: 2.8em; margin-bottom: 15px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.3em; opacity: 0.95; margin-bottom: 10px; }
+        .step { 
+            padding: 35px; 
+            border-bottom: 1px solid #e2e8f0; 
+            transition: all 0.4s ease; 
+            position: relative;
+        }
         .step:last-child { border-bottom: none; }
-        h2 { color: #2c3e50; margin-bottom: 20px; font-size: 1.8em; display: flex; align-items: center; gap: 15px; }
-        h3 { color: #34495e; margin: 25px 0 15px 0; }
-        pre { background: #2d3748; color: #f7fafc; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.6; margin: 15px 0; position: relative; }
-        code { background: #f7fafc; padding: 2px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; }
-        .cmd { background: linear-gradient(90deg, #48bb78, #38a169); }
-        .warning { background: #fed7d7; color: #c53030; padding: 15px; border-radius: 8px; border-left: 5px solid #e53e3e; margin: 15px 0; }
-        .success { background: #c6f6d5; color: #22543d; padding: 15px; border-radius: 8px; border-left: 5px solid #38a169; margin: 15px 0; }
-        .tip { background: #bee3f8; color: #2c5282; padding: 15px; border-radius: 8px; border-left: 5px solid #4299e1; margin: 15px 0; }
+        .step.hidden { display: none !important; opacity: 0; transform: translateY(-20px); }
+        .step.active { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 6px solid #f59e0b; }
+        h2 { 
+            color: #1e293b; 
+            margin-bottom: 25px; 
+            font-size: 2em; 
+            display: flex; 
+            align-items: center; 
+            gap: 18px;
+            cursor: pointer;
+        }
+        h2:hover { color: #3b82f6; }
+        h3 { 
+            color: #374151; 
+            margin: 28px 0 18px 0; 
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        pre { 
+            background: #1e293b; 
+            color: #f8fafc; 
+            padding: 25px; 
+            border-radius: 12px; 
+            overflow-x: auto; 
+            font-size: 15px; 
+            line-height: 1.65; 
+            margin: 20px 0; 
+            position: relative; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 1px solid #334155;
+        }
+        code { 
+            background: #0f766e; 
+            color: #ecfdf5; 
+            padding: 4px 8px; 
+            border-radius: 6px; 
+            font-family: 'Fira Code', monospace; 
+        }
+        .cmd { 
+            background: linear-gradient(90deg, #059669 0%, #047857 100%) !important; 
+            border: 1px solid #065f46 !important;
+        }
+        .warning { 
+            background: #fef2f2; 
+            color: #dc2626; 
+            padding: 20px; 
+            border-radius: 12px; 
+            border-left: 6px solid #ef4444; 
+            margin: 20px 0; 
+        }
+        .success { 
+            background: #f0fdf4; 
+            color: #166534; 
+            padding: 20px; 
+            border-radius: 12px; 
+            border-left: 6px solid #22c55e; 
+            margin: 20px 0; 
+        }
+        .tip { 
+            background: #eff6ff; 
+            color: #1e40af; 
+            padding: 20px; 
+            border-radius: 12px; 
+            border-left: 6px solid #3b82f6; 
+            margin: 20px 0; 
+        }
         .checklist { list-style: none; padding-left: 0; }
-        .checklist li { padding: 12px 15px; margin: 8px 0; border-radius: 8px; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid #0ea5e9; transition: all 0.3s ease; cursor: pointer; font-weight: 500; }
-        .checklist li:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(14,165,233,0.3); }
-        .checklist li.checked { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-color: #10b981; transform: scale(1.02); }
-        .checklist input[type="checkbox"] { transform: scale(1.5); accent-color: #10b981; margin: 0; }
-        .emoji { font-size: 1.5em; }
-        footer { background: #2c3e50; color: white; text-align: center; padding: 20px; }
-        .print-section { background: #fef3c7; padding: 20px; border-radius: 12px; margin: 20px 0; }
-        @media print { body { background: white !important; } .container { box-shadow: none; } }
-        @media (max-width: 768px) { pre { font-size: 12px; padding: 15px; } h1 { font-size: 2em; } .checklist li { flex-direction: column; gap: 8px; text-align: center; } }
+        .checklist li { 
+            padding: 16px 20px; 
+            margin: 12px 0; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); 
+            border: 2px solid #e2e8f0; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 15px;
+        }
+        .checklist li:hover { 
+            transform: translateX(8px); 
+            box-shadow: 0 8px 25px rgba(59,130,246,0.2); 
+            border-color: #3b82f6;
+        }
+        .checklist li.checked { 
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%) !important; 
+            border-color: #10b981 !important; 
+            transform: scale(1.02); 
+            box-shadow: 0 10px 30px rgba(16,185,129,0.3);
+        }
+        .checklist input[type="checkbox"] { 
+            transform: scale(1.6); 
+            accent-color: #10b981; 
+            margin: 0; 
+            width: 22px; 
+            height: 22px;
+        }
+        .emoji { font-size: 1.6em; }
+        footer { 
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%); 
+            color: #f1f5f9; 
+            text-align: center; 
+            padding: 30px; 
+        }
+        .print-section { 
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); 
+            padding: 25px; 
+            border-radius: 16px; 
+            margin: 25px 0; 
+            border: 3px solid #f59e0b;
+        }
+        .btn-group { gap: 12px; }
+        button { 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.2s;
+        }
+        button:first-child { background: #10b981; color: white; }
+        button:last-child { background: #6b7280; color: white; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        @media print { 
+            body { background: white !important; color: black !important; } 
+            .container { box-shadow: none; } 
+            .step.hidden { display: block !important; }
+        }
+        @media (max-width: 768px) { 
+            pre { font-size: 13px; padding: 18px; } 
+            h1 { font-size: 2.2em; } 
+            .checklist li { flex-direction: column; gap: 10px; text-align: center; padding: 20px; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>🚀 PowerShell + PostgreSQL AD</h1>
-            <p class="subtitle">Tutorial Corporativo Completo - Impressionar na Empresa!</p>
+            <p class="subtitle">Tutorial Corporativo COMPLETO - Impressionar na Empresa!</p>
             <p><strong>Por: Seu Nome</strong> | Data: <span id="dataAtual"></span></p>
         </header>
 
         <!-- CHECKLIST PRINCIPAL -->
-        <div class="step">
-            <h2>✅ <span class="emoji">📋</span> CHECKLIST EXECUÇÃO (Marque!)</h2>
+        <div class="step" id="checklist-section">
+            <h2>✅ <span class="emoji">📋</span> CHECKLIST EXECUÇÃO (Clique para marcar)</h2>
             <ul class="checklist" id="checklistPrincipal">
-                <li><input type="checkbox" id="chk1"><label for="chk1">Criar pasta ~/scripts-ps</label></li>
-                <li><input type="checkbox" id="chk2"><label for="chk2">Salvar postgres-functions.ps1</label></li>
-                <li><input type="checkbox" id="chk3"><label for="chk3">Carregar: . ~/scripts-ps/postgres-functions.ps1</label></li>
-                <li><input type="checkbox" id="chk4"><label for="chk4">$configAD = @{Server="...", Database="..."}</label></li>
-                <li><input type="checkbox" id="chk5"><label for="chk5">Teste: Invoke-PGQuery @configAD -Query "SELECT 1"</label></li>
-                <li><input type="checkbox" id="chk6"><label for="chk6">\ad-dashboard.ps1 ← DEMO WOW! ✨</label></li>
-                <li><input type="checkbox" id="chk7"><label for="chk7">Exportar CSV (Excel automático)</label></li>
-                <li><input type="checkbox" id="chk8"><label for="chk8">Configurar CRON (opcional)</label></li>
-                <li><input type="checkbox" id="chk9"><label for="chk9">Impressionar equipe! 🎉</label></li>
+                <li data-section="setup"><input type="checkbox" id="chk1"><label for="chk1">1️⃣ Criar pasta ~/scripts-ps && cd ~/scripts-ps</label></li>
+                <li data-section="functions"><input type="checkbox" id="chk2"><label for="chk2">2️⃣ code postgres-functions.ps1 ← Cole funções!</label></li>
+                <li data-section="load"><input type="checkbox" id="chk3"><label for="chk3">3️⃣ . ~/scripts-ps/postgres-functions.ps1</label></li>
+                <li data-section="config"><input type="checkbox" id="chk4"><label for="chk4">4️⃣ $configAD = @{Server="...", Database="..."}</label></li>
+                <li data-section="test"><input type="checkbox" id="chk5"><label for="chk5">5️⃣ Invoke-PGQuery @configAD "SELECT 1" ✅</label></li>
+                <li data-section="dashboard"><input type="checkbox" id="chk6"><label for="chk6">6️⃣ .\ad-dashboard.ps1 ← WOW EFFECT!</label></li>
+                <li data-section="export"><input type="checkbox" id="chk7"><label for="chk7">7️⃣ Export-Csv para Excel automático ✨</label></li>
+                <li data-section="cron"><input type="checkbox" id="chk8"><label for="chk8">8️⃣ crontab -e ← Roda sozinho!</label></li>
+                <li data-section="demo"><input type="checkbox" id="chk9"><label for="chk9">9️⃣ IMPRESSIONAR EQUIPE! 🎉</label></li>
             </ul>
             <div class="success">
-                <strong>Status: <span id="progresso">0/9</span> concluído | 
-                <button onclick="checkAll(true)">✅ Marcar Tudo</button>
-                <button onclick="checkAll(false)">🔄 Limpar</button>
+                <strong>Progresso: <span id="progresso">0/9</span> | 
+                <span class="btn-group">
+                    <button onclick="checkAll(true)">✅ Marcar Tudo</button>
+                    <button onclick="checkAll(false)">🔄 Limpar</button>
+                    <button onclick="resetAll()">🔥 Reset Completo</button>
+                </span>
                 </strong>
             </div>
         </div>
 
-        <div class="step">
-            <h2>🎯 <span class="emoji">🏢</span> OBJETIVO</h2>
-            <ul class="checklist">
-                <li><input type="checkbox">Conectar PostgreSQL AD sem senha (Windows Auth/Kerberos)</li>
-                <li><input type="checkbox">Criar dashboards executivos</li>
-                <li><input type="checkbox">Automatizar relatórios usuários/máquinas</li>
-                <li><input type="checkbox">Agendar CRON jobs</li>
-                <li><input type="checkbox">Auditoria e logs profissionais</li>
-            </ul>
-            <div class="success">
-                <strong>RESULTADO:</strong> Scripts que rodam sozinhos e impressionam o TI! 👨‍💻✨
-            </div>
-        </div>
-
-        <div class="step">
-            <h2>🔧 <span class="emoji">1️⃣</span> SETUP INICIAL</h2>
+        <!-- SEÇÕES COM ID PARA ESCONDER -->
+        <div class="step" id="setup-section">
+            <h2>🔧 <span class="emoji">1️⃣</span> SETUP INICIAL (Ubuntu)</h2>
             <div class="print-section">
-                <h3>🚀 COMANDOS PRONTOS (Copie & Cole)</h3>
+                <h3>🚀 COMANDOS PRONTOS - Copie & Cole!</h3>
                 <pre><code class="cmd">mkdir ~/scripts-ps -Force
 cd ~/scripts-ps
-code postgres-functions.ps1  ← Cole as funções aqui!
-. ~/scripts-ps/postgres-functions.ps1</code></pre>
+Install-Module PoshPGinvoker -Force -Scope CurrentUser</code></pre>
+            </div>
+            <div class="tip">
+                <strong>CRIE OS ARQUIVOS:</strong> postgres-functions.ps1 | ad-dashboard.ps1 | ad-maquinas.ps1
             </div>
         </div>
 
-        <div class="step">
-            <h2>🔐 <span class="emoji">2️⃣</span> CONEXÃO AD (SEM SENHA)</h2>
+        <div class="step" id="functions-section">
+            <h2>⚙️ <span class="emoji">2️⃣</span> FUNÇÕES REUTILIZÁVEIS (postgres-functions.ps1)</h2>
+            <pre><code>function Connect-PG { param([string]$Server="localhost", [string]$Database, [string]$User, [string]$Password, [int]$Port=5432) ... }
+function Invoke-PGQuery { param([string]$Query, [hashtable]$Config) ... }
+function Invoke-PGNonQuery { param([string]$Query, [hashtable]$Config) ... }
+
+<span style="color:#60a5fa"># CARREGAR: . ~/scripts-ps/postgres-functions.ps1</span></code></pre>
+        </div>
+
+        <div class="step" id="load-section">
+            <h2>🔐 <span class="emoji">3️⃣</span> CONEXÃO AD (SEM SENHA!)</h2>
             <div class="print-section">
                 <pre><code>$configAD = @{
     Server = "pg-ad.empresa.com"
     Database = "ad_postgres_db"
+    <span style="color:#60a5fa"># SEM Password = usa login AD atual!</span>
 }
 
-✅ TESTE: Invoke-PGQuery @configAD -Query "SELECT current_user"</code></pre>
+✅ TESTE RÁPIDO:
+Invoke-PGQuery @configAD -Query "SELECT current_user, inet_server_addr()"</code></pre>
             </div>
+            <div class="success">Se mostrar seu login AD = ✅ CONECTADO!</div>
         </div>
 
-        <div class="step">
-            <h2>📊 <span class="emoji">3️⃣</span> DASHBOARD WOW</h2>
+        <div class="step" id="config-section">
+            <h2>📊 <span class="emoji">4️⃣</span> DASHBOARD EXECUTIVO (ad-dashboard.ps1)</h2>
+            <pre><code>Clear-Host
+Write-Host "🏢 AD DASHBOARD - $(Get-Date)" -ForegroundColor Cyan
+
+$metricas = Invoke-PGQuery @configAD -Query @"
+SELECT 'Usuarios Totais' as Metrica, COUNT(*) as Valor FROM ad_users
+UNION ALL SELECT 'Maquinas', COUNT(*) FROM ad_computers
+"@
+
+$metricas | Format-Table -AutoSize
+
+<span style="color:#60a5fa"># EXECUTE: .\ad-dashboard.ps1 ← WOW!</span></code></pre>
+        </div>
+
+        <div class="step" id="test-section">
+            <h2>💻 <span class="emoji">5️⃣</span> RELATÓRIOS (ad-maquinas.ps1)</h2>
+            <pre><code>param([int]$DiasInativos=90)
+$maquinas = Invoke-PGQuery @configAD -Query @"
+SELECT name, lastLogonTimestamp
+FROM ad_computers 
+WHERE lastLogonTimestamp &lt; NOW() - INTERVAL '$DiasInativos days'
+"@
+
+$maquinas | Export-Csv "maquinas_inativas.csv" -NoTypeInformation</code></pre>
+        </div>
+
+        <div class="step" id="dashboard-section">
+            <h2>📈 <span class="emoji">6️⃣</span> EXPORT EXCEL AUTOMÁTICO</h2>
             <div class="print-section">
-                <pre><code>.\ad-dashboard.ps1  ← EXECUTE ISSO NA FRENTE DE TODOS! ✨</code></pre>
+                <pre><code class="cmd"># 1 LINHA = ARQUIVO EXCEL!
+.\ad-maquinas.ps1 -DiasInativos 90 | Export-Csv maquinas.csv -NoTypeInformation
+
+# Abre automaticamente:
+Invoke-Item .\maquinas.csv</code></pre>
             </div>
         </div>
 
-        <div class="step">
-            <h2>💻 <span class="emoji">4️⃣</span> RELATÓRIOS RÁPIDOS</h2>
+        <div class="step" id="export-section">
+            <h2>🔄 <span class="emoji">7️⃣</span> CRON - RODAR SOZINHO</h2>
             <div class="print-section">
-                <pre><code>.\ad-maquinas.ps1 -DiasInativos 90 | Export-Csv maquinas.csv
-.\ad-usuarios.ps1 | Export-Csv usuarios.csv</code></pre>
+                <pre><code class="cmd">echo "0 9 * * 1-5 pwsh ~/scripts-ps/ad-cron.ps1" | crontab -
+<span style="color:#60a5fa"># Segunda a Sexta, 9h - Relatórios automáticos!</span></code></pre>
             </div>
         </div>
 
-        <div class="step">
-            <h2>🔄 <span class="emoji">5️⃣</span> CRON AUTOMÁTICO</h2>
+        <div class="step" id="cron-section">
+            <h2>🎭 <span class="emoji">8️⃣</span> FRASES PARA IMPRESSIONAR</h2>
+            <div class="success">
+                <ul>
+                    <li>"Criei dashboard que roda TODO DIA automaticamente!"</li>
+                    <li>"Identifiquei 47 máquinas inativas >90 dias!"</li>
+                    <li>"Exportei Excel em 1 LINHA de código!"</li>
+                    <li>"Está no CRON - zero manutenção!"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step" id="demo-section">
+            <h2>🏆 <span class="emoji">9️⃣</span> COMANDOS FINAIS (Cole na frente da equipe)</h2>
             <div class="print-section">
-                <pre><code>echo "0 9 * * 1-5 pwsh ~/scripts-ps/ad-cron.ps1" | crontab -
-"RODA SOZINHO TODO DIA!" 🚀</code></pre>
+                <pre><code class="cmd"># DEMO 2 MINUTOS:
+$configAD = @{Server="...", Database="..."}
+.\ad-dashboard.ps1
+.\ad-maquinas.ps1 | Export-Csv demo.csv
+🎉 MISSÃO CUMPRIDA!</code></pre>
             </div>
-        </div>
-
-        <div class="step">
-            <h2>🎭 <span class="emoji">6️⃣</span> FRASES PARA IMPRESSIONAR</h2>
-            <ul class="checklist">
-                <li><input type="checkbox">"Dashboard automático diário!"</li>
-                <li><input type="checkbox">"Máquinas inativas >90d identificadas!"</li>
-                <li><input type="checkbox">"Export Excel em 1 linha!"</li>
-                <li><input type="checkbox">"CRON configurado - roda sozinho!"</li>
-            </ul>
         </div>
 
         <footer>
-            <p>💪 <strong>Você está PRONTO para ARRASAR!</strong> Salve/Imprima 📱🖨️</p>
-            <p><small>PowerShell 7.5.4 | PostgreSQL AD | Feito para TI Empresa</small></p>
+            <p>💪 <strong>Você está ULTRA PREPARADO!</strong> Checklist → Demo → Impressionar! 🚀</p>
+            <p><small>PowerShell 7.5.4 | PostgreSQL AD | Feito para DOMINAR o TI da Empresa 🏢</small></p>
         </footer>
     </div>
 
@@ -143,26 +323,54 @@ code postgres-functions.ps1  ← Cole as funções aqui!
         // Data atual
         document.getElementById('dataAtual').textContent = new Date().toLocaleDateString('pt-BR');
 
-        // Checklist interativo
+        // Elementos
         const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
         const progressoSpan = document.getElementById('progresso');
-        
-        checkboxes.forEach(cb => {
+        const steps = document.querySelectorAll('.step:not(#checklist-section)');
+
+        // Checklist interativo
+        checkboxes.forEach((cb, index) => {
             cb.addEventListener('change', function() {
                 const li = this.closest('li');
+                const stepId = li.dataset.section + '-section';
+                const stepElement = document.getElementById(stepId);
+                
                 if (this.checked) {
                     li.classList.add('checked');
+                    if (stepElement) stepElement.classList.add('active');
                 } else {
                     li.classList.remove('checked');
+                    if (stepElement) stepElement.classList.remove('active');
                 }
                 updateProgresso();
             });
         });
 
+        // ESCONDER SEÇÕES CONCLUÍDAS
+        function updateVisibility() {
+            let completedSections = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) completedSections++;
+            });
+
+            // Esconder seções não relacionadas ao checklist marcado
+            steps.forEach(step => {
+                const stepId = step.id;
+                const relatedCheckbox = document.querySelector(`[data-section="${stepId.replace('-section', '')}"]`);
+                
+                if (relatedCheckbox && !relatedCheckbox.querySelector('input').checked) {
+                    step.classList.add('hidden');
+                } else {
+                    step.classList.remove('hidden');
+                }
+            });
+        }
+
         function updateProgresso() {
             const total = document.querySelectorAll('#checklistPrincipal input[type="checkbox"]').length;
             const checked = document.querySelectorAll('#checklistPrincipal input[type="checkbox"]:checked').length;
             progressoSpan.textContent = `${checked}/${total}`;
+            updateVisibility();
         }
 
         function checkAll(checked) {
@@ -172,13 +380,17 @@ code postgres-functions.ps1  ← Cole as funções aqui!
             });
         }
 
-        // Auto-save progresso (localStorage)
+        function resetAll() {
+            localStorage.removeItem('pgTutorialChecklist');
+            location.reload();
+        }
+
+        // Auto-save/load progresso
         window.addEventListener('beforeunload', function() {
             const estado = Array.from(checkboxes).map(cb => cb.checked);
             localStorage.setItem('pgTutorialChecklist', JSON.stringify(estado));
         });
 
-        // Load progresso salvo
         const salvo = localStorage.getItem('pgTutorialChecklist');
         if (salvo) {
             const estado = JSON.parse(salvo);
@@ -189,6 +401,9 @@ code postgres-functions.ps1  ← Cole as funções aqui!
                 }
             });
         }
+
+        // Inicializar
+        updateProgresso();
     </script>
 </body>
 </html>
